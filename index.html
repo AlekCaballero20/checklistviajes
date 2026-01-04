@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0C41C4" />
+  <title>Checklist de Viaje</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🧳</div>
+      <div>
+        <h1>Checklist de Viaje</h1>
+        <p>Empaca, revisa, y trae todo de vuelta.</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnInstall" class="btn ghost" hidden>Instalar</button>
+      <button id="btnResetAll" class="btn danger">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="card-title">
+        <h2>Nuevo ítem</h2>
+        <span class="hint">Se guarda automático ✅</span>
+      </div>
+
+      <form id="addForm" class="row">
+        <input id="itemName" type="text" placeholder="Ej: Cargador, Pasaporte, Medias..." autocomplete="off" required />
+        <select id="itemCategory">
+          <option value="Ropa">Ropa</option>
+          <option value="Documentos">Documentos</option>
+          <option value="Electrónicos">Electrónicos</option>
+          <option value="Aseo">Aseo</option>
+          <option value="Salud">Salud</option>
+          <option value="Otros" selected>Otros</option>
+        </select>
+        <button class="btn primary" type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <div class="card-title">
+          <h2>Empacar (sale de casa)</h2>
+          <div class="mini-actions">
+            <button class="btn ghost" id="btnMarkAllPacked">Marcar todo</button>
+            <button class="btn ghost" id="btnUnmarkAllPacked">Desmarcar</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input id="searchPacked" class="search" placeholder="Buscar..." />
+          <select id="filterPacked" class="select">
+            <option value="all" selected>Todos</option>
+            <option value="checked">Marcados</option>
+            <option value="unchecked">Sin marcar</option>
+          </select>
+          <select id="catPacked" class="select">
+            <option value="all" selected>Categorías</option>
+          </select>
+        </div>
+
+        <ul id="packedList" class="list"></ul>
+        <div class="empty" id="emptyPacked" hidden>No tienes ítems aún. Agrega arriba 👆</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>Regreso (vuelve a casa)</h2>
+          <div class="mini-actions">
+            <button class="btn ghost" id="btnMarkAllReturned">Marcar todo</button>
+            <button class="btn ghost" id="btnUnmarkAllReturned">Desmarcar</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input id="searchReturned" class="search" placeholder="Buscar..." />
+          <select id="filterReturned" class="select">
+            <option value="all" selected>Todos</option>
+            <option value="checked">Marcados</option>
+            <option value="unchecked">Sin marcar</option>
+          </select>
+          <select id="catReturned" class="select">
+            <option value="all" selected>Categorías</option>
+          </select>
+        </div>
+
+        <ul id="returnedList" class="list"></ul>
+        <div class="empty" id="emptyReturned" hidden>No tienes ítems aún. Agrega arriba 👆</div>
+      </section>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <h2>Resumen</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="k" id="statTotal">0</div>
+          <div class="l">Ítems</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="statPacked">0</div>
+          <div class="l">Empacados</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="statReturned">0</div>
+          <div class="l">Devueltos</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="statMissing">0</div>
+          <div class="l">Faltantes</div>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="btnExport" class="btn">Exportar JSON</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+        <button id="btnImport" class="btn">Importar JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
